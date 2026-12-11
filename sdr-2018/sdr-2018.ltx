@@ -1,4 +1,5 @@
-\documentclass[sigconf]{acmart}
+\documentclass[sigconf,screen]{acmart}
+\usepackage[utf8x]{inputenc}
 \usepackage{epsfig}
 \usepackage{natbib}
 \usepackage{ucs}
@@ -7,6 +8,19 @@
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{textcomp}
+
+%%% The following is specific to <Programming'18> Companion-SDR and the paper
+%%% 'An Anatomy of Interaction: Co-occurrences and Entanglements'
+%%% by Antranig Basman, Philip Tchernavskij, Simon Bates, and Michel Beaudouin-Lafon.
+%%%
+\setcopyright{none}
+\acmPrice{15.00}
+\acmDOI{10.1145/3191697.3214328}
+\acmYear{2018}
+\copyrightyear{2018}
+\acmISBN{978-1-4503-5513-1/18/04}
+\acmConference[\emph{Author version}\\<Programming'18> Companion]{2nd International Conference on the Art, Science, and Engineering of Programming}{April 9--12, 2018}{Nice, France}
 
 % The titlebox defines how much vertical space is given for
 % the authors' list. If you need extra space to show all the
@@ -39,7 +53,7 @@
 % when the authors don't fit on the same line. You may have to increase
 % the titlebox so that the author's don't overlap with the abstract.
 
-\author{Antranig Basman}
+\author[A. Basman]{Antranig Basman}
 \affiliation{%
   \institution{Raising the Floor - International}
   \city{London}
@@ -47,15 +61,15 @@
 }
 \email{amb26@ponder.org.uk}
 
-\author{Philip Tchernavskij}
+\author[P. Tchernavskij]{Philip Tchernavskij}
 \affiliation{%
-  \institution{LRI, Universit{\'e} Paris-Sud, CNRS,\\Inria, Université Paris-Saclay}
+  \institution{LRI, Universit{\'e} Paris-Sud, CNRS,\\Inria, Universit{\`e} Paris-Saclay}
   \city{Orsay}
   \country{France}
 }
 \email{ptcher@lri.fr}
 
-\author{Simon Bates}
+\author[S. Bates]{Simon Bates}
 \affiliation{%
   \institution{OCAD University}
   \city{Toronto}
@@ -63,9 +77,9 @@
 }
 \email{sbates@ocadu.ca}
 
-\author{Michel Beaudouin-Lafon}
+\author[M. Beaudouin-Lafon]{Michel Beaudouin-Lafon}
 \affiliation{%
-  \institution{LRI, Universit{\'e} Paris-Sud, CNRS,\\Inria, Université Paris-Saclay}
+  \institution{LRI, Universit{\'e} Paris-Sud, CNRS,\\Inria, Universit{\'e} Paris-Saclay}
   \city{Orsay}
   \country{France}
 }
@@ -74,18 +88,37 @@
 \thispagestyle{empty}
 \interfootnotelinepenalty=10000
 
-\begin{abstract}\it
-We present a new taxonomy for describing the conditions and implementation of interactions. %, based around the notion of co-occurrence and entanglements. 
-%We explain that in order to support open ecologies of function and fabrication, we need to support externalised designs and design tools. % pt: perhaps more building blocks than design tools in this case?
+\begin{abstract}
+We present a new taxonomy for describing the conditions and implementation of interactions.
 Current mechanisms for embedding interaction in software promote a hard separation between the programmers who produce the software, and the communities who go on to use it.
 In order to support open ecologies of function and fabrication, where this separation is negotiated by communities of users and designers, we need to reconceive those mechanisms.
-%This goes against traditional designs which stress the importance of information isolation and specialisation in the roles of system components and designers.
 We describe interaction in two phases: Co-occurrence, the prerequisite conditions for an interaction to take place; and entanglement, the temporary coupling and interplay between elements participating in the interaction.
 We then sketch a blueprint of a system where those phases and their adjacent mechanisms enable communities of users to build and use interactive software.
 There are many ways of conceiving this new design space, and we present three dominant metaphors which we have employed so far, based on chemical reactions, quantum physics and cooking. 
-\pt{The last sentence is probably still over-promising}
 We exhibit different systems which we have implemented based on these metaphors, and sketch how future systems will further empower citizens to design and inhabit their own interactions, express ownership over them and share them with communities of interest.
 \end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10003120.10003121.10003124</concept_id>
+<concept_desc>Human-centered computing~Interaction paradigms</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10003120.10003121.10003129</concept_id>
+<concept_desc>Human-centered computing~Interactive systems and tools</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Human-centered computing~Interaction paradigms}
+\ccsdesc[500]{Human-centered computing~Interactive systems and tools}
+
+\keywords{Interaction models, interaction paradigms, interaction architectures}
+
+%\settopmatter{printfolios=true}
 
 \maketitle
 
@@ -118,7 +151,7 @@ However, what is good for spoons is not good for software --- even the most basi
 
 \subsection{Open Authorship}\label{sec:authorship}
 So-called end-user development (EUP)~\citep{Paterno2017} has been a goal of many communities over decades, but we argue that an important impediment to useful results has been a failure to concentrate on the material qualities of software that influence the structure of the above ecologies~\cite{Basman2016b}. 
-\added{Our work in drawing up and materializing our anatomy of interaction will assist the goals of EUP only indirectly --- since as the literature shows, a head-on assault on this profound problem will not lead to generally useful results. We see our anatomy as a piece of cognitive and implementational scaffolding on which future EUP systems can be productively built; the code and artefacts presented in this paper will not be manipulated by users of the system directly, but are planned to allow the expression of a future superstructure of tooling to be more harmonious and amenable.}
+\added{Our work in drawing up and materialising our anatomy of interaction will assist the goals of EUP only indirectly --- since as the literature shows, a head-on assault on this profound problem will not lead to generally useful results. We see our anatomy as a piece of cognitive and implementational scaffolding on which future EUP systems can be productively built; the code and artefacts presented in this paper will not be manipulated by users of the system directly, but are planned to allow the expression of a future superstructure of tooling to be more harmonious and amenable.}
 
 The form of current software changes radically between the two ecologies, from brittle and largely textual code to opaque and largely visual interfaces. Code is changeable by those with the tools and status of the fabrication ecology, but once it is in use, a piece of software cannot generally return to a changeable form.
 Whilst there are social and economic drivers of this separation, \citet{Basman2016a} describe %a technological driver as a problem of \emph{divergence} between the dead and live forms of software.
@@ -161,7 +194,7 @@ Secondly, the elements of the design should have reasonably stable, publicly exp
 Before we investigate the substructure of the phenomenon of interaction, we should try to draw a boundary around the phenomena we are interested in.
 %\pt{Though we draw a boundary and then expand it.}\amb{In the best Lakatosian concept-stretching tradition}
 
-\subsection{Interaction in the world}
+\subsection{Interaction in the World}
 There are many theories of interaction with and through computers, some of which are reviewed in~\citep{Hornbaek2017}.
 For our purposes, we sketch a broad definition based on \citeauthor{Bodker1991}'s adaptation of human activity theory for the design of user interfaces~\citep{Bodker1991}.
 We accept as interaction any situation where a computer is acting as a mediating artefact in some task the human is performing.
@@ -194,7 +227,7 @@ For example, the design elements corresponding to the scope and procedure of the
 \renewcommand{\tablename}{Listing}
 \begin{table}[t]
 \begin{center}
-\begin{Verbatim}[numbers=left,fontsize=\scriptsize]
+\begin{Verbatim}[numbers=left,fontsize=\scriptsize,xleftmargin=6mm]
 var element = world.findElement(some arguments from design);
 
 var mouseListener = function (mouseEvent) {
@@ -210,10 +243,11 @@ if (interactionStartsCondition(some arguments from world) {
 \caption{Classical pseudocode operating an interaction}
 \label{fig:classical}
 \end{center}
+\vspace*{-35pt}
 \end{table}
 
 %pt{I anticipate comments of the form ``Aren't event listeners old hat, and doesn't FRP/state machines/constraints solve all their problems?'' Is it fair to say that those methods are in general similarly divergent, though they may define a more sensible distribution in code of the scope, trigger, and flow of an interaction?}
-More modern, or less imperative, schemes for expressing such interactions, for example via functional reactive programming, state machines, or constraint propagation, address some of the infelicities of expression in this example, but do little to expose the resulting system to open authorship without explicit moves towards externalisation.
+More modern, or less imperative, schemes for expressing such interactions, e.g., via functional reactive programming, state machines, or constraint propagation, address some of the infelicities of expression in this example, but do little to expose the resulting system to open authorship without explicit moves towards externalisation.
 
 \subsection{The Need to Reconceive Interaction}
 %\pt{We use means/ends in this paragraph and the next with different meanings. It's clever, possibly too much so. First, we use `ends' as `turning computers into mediating artefcats', and `means' as `programming with event listeners'. Then we use `ends' as `achieving some given task the designer is interested in', and `means' as `assembling interfaces'.}
@@ -235,8 +269,8 @@ On the one hand, the skills necessary to assemble these interactions are typical
 %Other 
 \changed{Related} authorial activities occur when communities bring together various kinds of sub-systems. This integration creates the possibility for encounters between groups of elements which had not been part of the design of either system. 
 It may be the task of a third community to describe and orchestrate such interactions, and each system must be designed in such a way that this third-party integration is possible. 
-This requires suitable public coordinates (as introduced in section \ref{sec:externalisation}) for each element of both systems that allow the expression of the rules for activating and operating the interaction \mbl{Is it wise to introduce the term co-occurrence here?}\amb{Removed}.
-Following \citet{Kell2009}, we propose that user software should form an {\it integration domain} where useful interactive artefacts can be coupled to construct personal and communal interactive systems.
+This requires suitable public coordinates (as introduced in section~\ref{sec:externalisation}) for each element of both systems that allow the expression of the rules for activating and operating the interaction.
+Following~\citet{Kell2009}, we propose that user software should form an {\it integration domain} where useful interactive artefacts can be coupled to construct personal and communal interactive systems.
 
 In the following section, we cut into pieces (anatomise) and examine the process of triggering and enacting interaction, and show how each of the elements of listing \ref{fig:classical} can be mapped onto an externalisable design forming a public workflow.
 
@@ -303,7 +337,7 @@ In Figure~\ref{fig:anatomised} we illustrate the dataflow in the process as a wh
 %(Samuel Butler, Notebooks, quoted in \cite{Bannon1989} )
 %\end{quote}
 
-\subsection{State of the (or a) world}
+\subsection{State of the (or a) World}
 Starting at the element numbered 1 in Figure~\ref{fig:anatomised}, we consider the entanglement workflow to begin with some externalised state, representing the world that a particular community of users are interested in.
 As we explain in section~\ref{sec:externalisation}, opening up the design process requires this state to have an open structure.
 Each community of interest will have different concerns that lead them to select representations of the world appropriate to their domains.
@@ -339,9 +373,8 @@ Here are some examples of co-occurrences that can trigger common interactions:
 In each case, the conditions for co-occurrence being satisfied signal that an interaction may potentially begin.
 The form of co-occurrence is a signal (labelled 3 in Figure~\ref{fig:anatomised}) containing references to the co-occurring elements, which is emitted while the co-occurrence is ongoing. This signal is derived from the ``state of the world'' document by an element known as the {\it co-occurrence engine} (or {\it function} in the typical case that it acts as a pure function on the document).
 
-\subsubsection{Externalisation of co-occurrence}\label{sec:signal}
-
-~\\In order for the co-occurrence to be successfully externalised (section \ref{sec:externalisation}), it is necessary for these references, and the elements they point to, to be externalisable --- this is one of the main drivers leading to the original ``state of the world'' taking the form of an externalised document, which can be stably referenced using these coordinates.
+\subsubsection{Externalisation of Co-occurrence}\label{sec:signal}
+In order for the co-occurrence to be successfully externalised (section \ref{sec:externalisation}), it is necessary for these references, and the elements they point to, to be externalisable --- this is one of the main drivers leading to the original ``state of the world'' taking the form of an externalised document, which can be stably referenced using these coordinates.
 
 In a straightforward implementation which has good authorial values, we can then cast the work of the entanglement instantiator as a pure function of the co-occurrence signal, which maps detected co-occurrences into entanglements for as long as they last, and subsequently maps them back into non-existence. This could be described as an ``integral'' model following the terminology of section \ref{sec:externalisation}.
 
@@ -357,7 +390,7 @@ This signal can then be conveniently transported around different sites of a dis
 
 \subsection{Entanglement}\label{sec:entanglement}
 After a suitable co-occurrence has been recognised and selected for activation by entering it into the co-occurrence signal, it must be acted upon to initiate an interaction. %\pt{This sentence should probably be moved to the beginning of section 4:} 
-At this point there are various sets of terminology we will use to describe the process, governed by different sets of metaphors. These are elaborated in section \ref{sec:metaphors}, but for the current discussion we will refer to the entity created in order to represent the interaction process as an {\bf entanglement}. 
+At this point there are various sets of terminology we will use to describe the process, governed by different sets of metaphors. These are elaborated in section \ref{sec:metaphors}, but for the current discussion we will refer to the entity created to represent the interaction process as an {\bf entanglement}. 
 The entanglement has a lifetime coextensive with the interaction, and represents it as an externally addressable element of the system's runtime.
 
 \changed{Whilst the beginning of the lifetimes of the co-occurrence and entanglement will invariably agree, there may be interaction models in which the entanglement persists beyond the co-occurrence and follows the agents as they diverge.}
@@ -374,7 +407,7 @@ As a result, the right-hand side of Figure~\ref{fig:anatomised} leads back into 
 Externalisation of entanglements allows us to trace what entanglements affect what elements of the world, and vice versa. It also allows entanglements to stretch across all of the externalised world, i.e., they are not bound to only act on the runtime they exist in.
 Crucially, externalising entanglements supports integrating entanglements created by different authors.
 %\pt{Though this is not something we have illustrated in action yet}
-
+\addtocounter {table} {-1}
 \renewcommand{\tablename}{Table}
 \renewcommand{\arraystretch}{1.5}%
 \begin{table*}[!ht]
@@ -398,16 +431,17 @@ Crucially, externalising entanglements supports integrating entanglements create
 
 \label{fig:metaphors}
 \end{center}
+\vspace*{-15pt}
 \end{table*}
 
-\subsection{The Co-Occurrence and Entanglement Engines}
+\subsection{The Co-occurrence and Entanglement Engines}
 
 Our plan caters for a plurality of designs for the co-occurrence and entanglement process, and there are design choices reflecting how much of the signal transformation is performed by the two machines whose descriptions are labelled 2 and 4 in Figure~\ref{fig:anatomised}.
 
 In the following sections we argue for the externalisation of the descriptions of these engines themselves. We will present arguments for externalisation of similar design elements at the same time, given the somewhat flexible division of their work.
 \mbl{I don't understand the second part of the previous sentence.}\amb{Reworded - any better?}\mbl{Yes!}
 
-\subsubsection{Workflow Connecting Co-Occurrence to Entanglement}
+\subsubsection{Workflow Connecting Co-occurrence to Entanglement}
 In any realistically-sized system, such co-occurrences may be detected with high frequency or even continuously.
 This may require a further round of interaction between the user and the system to detect and transmit the co-occurrences:
 
@@ -445,13 +479,13 @@ This hypothesis is supported by the success of the tailoring community approach 
 
 Since this is freshly mapped conceptual territory, several metaphorical structures have been applied to describe the elements operating the interaction process. The base term ``co-occurrence'' is fairly generic and not tightly bound to any particular mapping, but other metaphors for viewing the nature of the process lead to different names for its elements. These are described in the following subsections and illustrated in table \ref{fig:metaphors}.
 
-\subsection{Chemical metaphor}
+\subsection{Chemical Metaphor}
 In this metaphorical structure, we describe the prerequisites for the interaction as {\it reactants} and the resulting structure representing the live reaction as the {\it product}. This metaphor is helpful in aligning us with the SMIRKS reaction transformation language~\cite{Daylight2008}, developed in order to describe not only the molecules which are required for a particular chemical reaction to proceed, but also the exact relationship between atoms in the product and those in the reactants\footnote{An early precedent for the idea of using chemical reactions as a computational model appeared in~\cite{Berry1992}}. This is helpful as a generalisation of the regular-expression-like SMARTS language for encoding predicates on molecules, as well as showing an example of how declarative and publicly intelligible notations for reactions can be written and operated by a running system. Areas where this metaphor breaks down for us include that chemical reactants are typically consumed during reactions, and the products are fabricated from their components --- whereas for the kinds of reactions we are centrally interested in, the product typically mounts {\it references} to the reactants, which are typically unchanged by the process of constructing the product itself \changed{(although being put into this relation may mediate changes in the reactants during the lifetime of the product)}.
 %\pt{This last parenthetical is imprecise: The entanglement in some sense is the interaction. Alternative: `although the product may cause changes in the reactants during its lifetime.' }
 %\amb{Is this comprehensible? The extra words are there because I want to minimise the impression that it is the product itself that might be the agency for the changes}
 %\pt{Looks OK to me.}
 
-\subsection{Quantum metaphor}
+\subsection{Quantum Metaphor}
 In a metaphor taken from quantum physics, we describe the participants in the reaction complex as being {\it entangled}, and speak of the resulting complex as an {\it entanglement}. The machinery that instantiates and transmits descriptions of these complexes is called an {\it entanglement engine} or {\it entangler}. 
 This metaphor is helpful in situating the purpose of the complex as being primarily informational, and also one that mediates communications and relationships beyond the timeframe of the co-occurrence: in quantum physics, entangled particles interact even after they have been separated, until an external event breaks the entanglement.
 Similarly, two objects may continue to interact after the co-occurrence has ceased to exist, as when continuing to drag a slider even when the cursor moves away from the trough.
@@ -461,7 +495,7 @@ This metaphor better maps the ``reversible construction'' aspect of the entangle
 %\mbl{This was the old version which, as Philip pointed out, is not accurate}
 %\pt{Actually the entanglement engine and entanglers correspond 1:1 to the co-occurence engine and its recipes.} This metaphor is helpful in situating the purpose of the complex as being primarily informational, and also one which is used to mediate communications and relationships as long as the interaction persists --- as well as holding the possibility that once the participants retire beyond their interactional horizon (they cease to co-occur), that the entanglement complex is torn down. \pt{In fact precisely the opposite. This is the whole idea of quantum teleportation, that two particles can be entangled and then removed from each other while maintaining the entanglement!} In the quantum theories which feature them, these entanglement complexes are considered to mediate all forces by which macroscopic bodies interact with each other. This metaphor better maps the ``reversible construction'' aspect of the entanglement complex than the chemical metaphor, but provides fewer implementation clues.
 
-\subsection{Cookery metaphor}
+\subsection{Cookery Metaphor}
 In this metaphor, the available elements are considered as ingredients in a recipe. The co-occurrence of particular groups of ingredients may make the cooking of different dishes available. This metaphor is more useful at the level of the user of an overall system, who may well be familiar with the process of rummaging through their kitchen cupboards in order to determine what ingredients have co-occurred there. It may be that the user habitually wishes to cook particular dishes when faced with a particular co-occurrence, or instead wishes the system to surprise them through suggesting a previously unvisited combination. This metaphor suffers from the same deficiency as the chemical one, in that the ingredients are considered to be irreversibly consumed through the reaction, which is an unsuitable disposition in an open informational ecology.
 
 
@@ -469,7 +503,7 @@ In this metaphor, the available elements are considered as ingredients in a reci
 
 We have built several examples of engines operating interactions, which highlight different aspects of our ultimately desirable idiom with varying degrees of fidelity.
 
-\subsection{The Co-Occurrence Engine}\label{sec:co-occurrenceengine}
+\subsection{The Co-occurrence Engine}\label{sec:co-occurrenceengine}
 This implementation\footnote{Documentation for the co-occurrence engine can be read at \\ \url{https://github.com/simonbates/co-occurrence-engine/blob/master/documentation/CoOccurrenceEngine.md}}, simply named ``the co-occurrence engine'' since at the time it was the only such implementation, is aimed at facilitating the use of multiple physical devices and sensors coordinated at or near the same device. As such it currently operates a relatively coarse-grained co-occurrence criterion based on the simultaneous presence of elements advertising particular capabilities, encoded as namespaced strings.
 %(in Infusion, {\it grade names}).
 
@@ -485,7 +519,7 @@ The co-occurrence engine monitors a collection of Infusion components and is con
 \renewcommand{\tablename}{Listing}
 \begin{table}[t]
 \begin{center}
-\begin{Verbatim}[numbers=left,fontsize=\scriptsize]
+\begin{Verbatim}[numbers=left,fontsize=\scriptsize,xleftmargin=6mm]
 {
     "type": "gpii.nexus.recipe",
     "reactants": {
@@ -513,10 +547,10 @@ The co-occurrence engine monitors a collection of Infusion components and is con
 \caption{\footnotesize A Co-Occurrence Engine Recipe from the Nexus Science Lab}
 \label{fig:nexusRecipe}
 \end{center}
-\vspace*{-0.6cm}
+\vspace*{-1.4cm}
 \end{table}
 
-The co-occurrence engine constructs and maintains product components based on the co-occurrence of reactants. If components are added that bring into being new co-occurrence situations with matching recipes, the corresponding products are constructed. And if components are destroyed that remove previously present co-occurrences, the affected products are also destroyed --- it is thus an implementation of the integral co-occurrence model described in section \ref{sec:signal}.
+The co-occurrence engine constructs and maintains product components based on the co-occurrence of reactants. If components are added that bring into being new co-occurrence situations with matching recipes, the corresponding products are constructed. If components are destroyed that remove previously present co-occurrences, the affected products are also destroyed --- it is thus an implementation of the integral co-occurrence model described in section \ref{sec:signal}.
 
 \subsection{The Entanglement Engine}
 
@@ -543,7 +577,7 @@ The set of available co-occurence signals is currently small, but our intent is 
 Listing \ref{fig:entangler} shows two entanglers. \verb|mousemove| entangles a mouse and another element which should contain a two-dimensional position.
 The entanglement it creates adds the relative movements produced by the mouse to the position of the moved component.
 If triggered opportunistically, this entangler would connect all mice to all position elements.
-Instead, the entangler is operated by the second entangler in listing \ref{fig:entangler}, \verb|makecursor|.
+Instead, it is operated by the second entangler in listing \ref{fig:entangler}, \verb|makecursor|.
 \verb|makecursor| triggers when a mouse exists that does not already have a \verb|mousemove| entanglement.
 As mice are added to the system, this entangler creates a new cursor for each mouse and instantiates a new \verb|mousemove| entanglement with them as components.
 Other entanglers allow the created cursors to, e.g., target and move around elements they overlap.
@@ -575,14 +609,16 @@ Other entanglers allow the created cursors to, e.g., target and move around elem
 
 \label{fig:embranglement}
 \end{center}
+\vspace*{-0.5cm}
 \end{figure}
 
 \subsection{The Embranglement Engine}\label{sec:embranglement}
 
 \begin{table}[hb]
+\vspace*{-0.5cm}
 \begin{center}
-\begin{Verbatim}[numbers=left,fontsize=\scriptsize]
-/* An entangler for wiring up something with a position to move with a mouse. */
+\begin{Verbatim}[numbers=left,fontsize=\scriptsize,xleftmargin=6mm]
+// An entangler for wiring up something with a position to move with a mouse.
 export const mousemove = {
     name: 'mousemove',
     // we will entangle two elements: 
@@ -599,12 +635,12 @@ export const mousemove = {
             return hashCode(this.find('mouse'));
         },
         moveCursor: function(hash) {
-            /* function body omitted */
+            // function body omitted
         }
     },
 }
 
-/* An entangler that spawns a cursor for each mouse that connects to the system. */
+// An entangler that spawns a cursor for each mouse that connects to the system.
 export const makecursor = {
     name: 'makecursor',
     // we will entangle one element, 'mouse', which must have the type 'mouse'
@@ -616,10 +652,10 @@ export const makecursor = {
     on_start: 'makeCursor',
     actions: {
         hasNoCursor: function(components) {
-            /* function body omitted */
+            // function body omitted
         },
         makeCursor: function(components) {
-            /* create a cursor */
+            // create a cursor
             let cursor = 
                 d(':circle.mousemove-moved.shapefocus-focus.dragging-leader', {
                 fill       : d(':color', 'transparent'),
@@ -629,11 +665,11 @@ export const makecursor = {
                 position   : d(':2d-coordinate', {x: 0, y: 0}),
                 targets    : d(':id-list', [])
             });
-            /* add it to the document */
+            // add it to the document
             let cursorMountPoint =
                 findFromNode(components.mouse, ':root', ':renderables')[0];
             cursorMountPoint.get('content').push(cursor);
-            /* entangle the cursor and the mouse using the mousemove entangler */
+            // entangle the cursor and the mouse using the mousemove entangler
             this.entangle({
                 mouse: components.mouse,
                 moved: cursor
@@ -645,6 +681,7 @@ export const makecursor = {
 \caption{Two Entanglement Engine entanglers \pt{Added some comments in the source.}} %\mbl{More comments, especially in the first part, would help.}}
 \label{fig:entangler}
 \end{center}
+\vspace*{-0.5cm}
 \end{table}
 
 This is a proof-of concept implementation (using the term ``embranglement'' in place of ``entanglement'') which operates in a toy world of three agents in a web browser\footnote{The engine may be viewed live at \url{https://amb26.github.io/embranglement/src/html}}. It was designed to clearly exhibit the signalised form of the co-occurrence condition, which is displayed as a JSON document in the right pane of the UI, updated at each frame of the interaction. Figure~\ref{fig:embranglement} shows a screenshot where the three agents have been deemed to co-occur and an embranglement has been instantiated coupling them together. In this case the co-occurrence condition is geared through ``focus/nimbus'' relations. \citet{Benford1993} describe a model of interaction where an agent has multiple zones of perception --- the ``focus'' of an agent is the region of its own perception, and its ``nimbus'' is the region from which it can be perceived.
@@ -670,7 +707,7 @@ Drivers for three sensors were developed: a USB pH sensor, a USB electrical cond
 
 The sensor drivers work by maintaining peers within the Nexus. When a sensor becomes available (for example by connected a USB based sensor to a computer running a suitable driver, or by adding a Raspberry Pi to the network), a peer is constructed within the Nexus, and a WebSockets connection is established to stream sensor value updates. When a sensor becomes unavailable, the peer is destroyed. In this way, the availability of each sensor is indicated by the presence or absence of a peer within the Nexus.
 
-\subsection{Co-occurrence for open designs}
+\subsection{Co-occurrence for Open Designs}
 
 The needs of open authorship are a superset of those which lead to open, configurable application designs. We describe how the current science demo supports flexible aggregation of an open collection of live data sources, and then how we plan to extend such designs into systems supporting authorship of such demos supporting the needs of individual learners.
 
@@ -700,6 +737,9 @@ If interactive software is to truly support open ecologies of function and fabri
 Our implementations are currently at various stages from proof of concept to early prototype.
 The true test of these implementations is going to be integrating them into communities of practice.
 We will continue to refine this proposed anatomy and pursue the elusive goals of open authorship.
+
+\section*{Acknowledgments}
+This work was partially supported by European Research Council (ERC) grant n°~695464 ONE: Unified Principles of Interaction.
 
 \bibliography{refs}
 \bibliographystyle{ACM-Reference-Format}

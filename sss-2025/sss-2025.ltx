@@ -1,0 +1,127 @@
+% -*- coding: utf-8; -*-
+% vim: set fileencoding=utf-8 :
+\documentclass[english,submission]{programming}
+%% First parameter: the language is 'english'.
+%% Second parameter: use 'submission' for initial submission, remove it for camera-ready (see 5.1)
+
+\usepackage[backend=biber]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{fancyvrb}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{textcomp}
+
+%
+% Packages and Commands specific to article (see 3)
+%
+% These ones  are used in the guide, replace with your own.
+% 
+\usepackage{multicol}
+\usepackage{ccicons}
+\lstdefinelanguage[programming]{TeX}[AlLaTeX]{TeX}{%
+  deletetexcs={title,author,bibliography},%
+  deletekeywords={tabular},
+  morekeywords={abstract},%
+  moretexcs={chapter},%
+  moretexcs=[2]{title,author,subtitle,keywords,maketitle,titlerunning,authorinfo,affiliation,authorrunning,paperdetails,acks,email},
+  moretexcs=[3]{addbibresource,printbibliography,bibliography},%
+}%
+\lstset{%
+  language={[programming]TeX},%
+  keywordstyle=\firamedium,
+  stringstyle=\color{RosyBrown},%
+  texcsstyle=*{\color{Purple}\mdseries},%
+  texcsstyle=*[2]{\color{Blue1}},%
+  texcsstyle=*[3]{\color{ForestGreen}},%
+  commentstyle={\color{FireBrick}},%
+  escapechar=`,}
+\newcommand*{\CTAN}[1]{\href{http://ctan.org/tex-archive/#1}{\nolinkurl{CTAN:#1}}}
+%%
+
+
+%%%%%%%%%%%%%%%%%%
+%% These data MUST be filled for your submission. (see 5.3)
+\paperdetails{
+  %% perspective options are: art, sciencetheoretical, scienceempirical, engineering.
+  %% Choose exactly the one that best describes this work. (see 2.1)
+  perspective=art,
+  %% State one or more areas, separated by a comma. (see 2.2)
+  %% Please see list of areas in http://programming-journal.org/cfp/
+  %% The list is open-ended, so use other areas if yours is/are not listed.
+  area={Malleable programming, Visual and live programming, Social Coding},
+  %% You may choose the license for your paper (see 3.)
+  %% License options include: cc-by (default), cc-by-nc
+  % license=cc-by,
+}
+%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%
+%% These data are provided by the editors. May be left out on submission.
+%\paperdetails{
+%  submitted=2016-08-10,
+%  published=2016-10-11,
+%  year=2016,
+%  volume=1,
+%  issue=1,
+%  articlenumber=1,
+%}
+%%%%%%%%%%%%%%%%%%
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+
+\newcommand{\amb}[1]{%\textcolor[rgb]{.3, .5, .6}{Antranig: #1}}
+}
+\newcommand{\mc}[1]{%\textcolor[rgb]{.3, .7, .4}{Memphis: #1}}
+}
+
+\newcommand{\changed}[1]{\textcolor[rgb]{.2, .5, 1}{#1}}
+\newcommand{\added}[1]{\textcolor[rgb]{.1, .3, 1}{#1}}
+% uncomment to include changes without coloring
+\renewcommand{\changed}[1]{#1}
+\renewcommand{\added}[1]{#1}
+
+\begin{document}
+
+\title{The Diamond of the Bees}
+\subtitle{Towards Malleable Software Through More Economic Reactive Primitives}% optional
+\titlerunning{The Diamond of the Bees} %optional, in case that the title is too long; the running title should fit into the top page column
+
+
+% List the authors like you would in a table.
+% The \And command creates another author's column. Use it after the
+% details of one author to separate them from the following author horizontally.
+% The \AND command creates a new "row" of authors and it should be used
+% when the authors don't fit on the same line. You may have to increase
+% the titlebox so that the author's don't overlap with the abstract.
+
+\author[a]{Antranig Basman}
+\affiliation[a]{%
+  Lichen Community Systems, London, England
+  \email{amb26@ponder.org.uk}
+}
+
+
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+
+\begin{abstract}
+Malleable software, software which is as easy to change as it is to use it\cite{MacLean1990}, has been a goal of many communities seeking to empower ordinary citizens to seize control over their designs from the hands of specialists. A key requirement for a system to be malleable is that it can react responsively and gracefully to changes in its design, and reflect these changes immediately on its surface. This quality places aligns our discipline with two closely related ones, those of {\it live programming} and {\it reactive programming}. 
+
+
+\end{abstract}
+
+\keywords{Malleable systems, End-user programming}
+
+%\settopmatter{printfolios=true}
+
+\maketitle
+
+\section{Introduction}
+
+
+\printbibliography
+
+\end{document}
